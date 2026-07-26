@@ -1,0 +1,10 @@
+[
+    {"Nombre": "Pizza Margherita", "Precio": 28000},
+    {"Nombre": "Pizza Pepperoni", "Precio": 32000},
+    {"Nombre": "Pizza Cuatro Quesos", "Precio": 35000},
+    {"Nombre": "Lasaña Bolognesa", "Precio": 30000},
+    {"Nombre": "Lasaña de Pollo", "Precio": 30000},
+    {"Nombre": "Empanadas x6", "Precio": 18000},
+    {"Nombre": "Gaseosa 400ml", "Precio": 5000},
+    {"Nombre": "Agua Botella", "Precio": 4000}
+]

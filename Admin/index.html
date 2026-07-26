@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Gardel + Benedetto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Flex:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <link rel="stylesheet" href="Styles/admin.css">
+</head>
+<body>
+    <aside class="nav-rail" role="navigation" aria-label="Navegación principal">
+        <div class="nav-rail-header">
+            <span class="nav-rail-logo material-icons-outlined">restaurant</span>
+            <span class="nav-rail-brand">G+B</span>
+        </div>
+        <nav class="nav-rail-items">
+            <a href="#" class="nav-rail-item active" data-section="dashboard" onclick="switchSection('dashboard')">
+                <span class="material-icons-outlined">dashboard</span>
+                <span class="nav-rail-label">Inicio</span>
+            </a>
+            <a href="#" class="nav-rail-item" data-section="stats" onclick="switchSection('stats')">
+                <span class="material-icons-outlined">analytics</span>
+                <span class="nav-rail-label">Estadísticas</span>
+            </a>
+            <a href="#" class="nav-rail-item" data-section="products" onclick="switchSection('products')">
+                <span class="material-icons-outlined">lunch_dining</span>
+                <span class="nav-rail-label">Menú</span>
+            </a>
+            <a href="#" class="nav-rail-item" onclick="window.open('../frontend/index.html', '_blank')">
+                <span class="material-icons-outlined">chat</span>
+                <span class="nav-rail-label">Chatbot</span>
+            </a>
+        </nav>
+        <div class="nav-rail-footer">
+            <button class="nav-rail-fab" onclick="openAddDialog()" aria-label="Agregar producto">
+                <span class="material-icons-outlined">add</span>
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-app-bar">
+            <div class="top-app-bar-leading">
+                <h1 class="top-app-bar-title" id="page-title">Dashboard</h1>
+                <span class="top-app-bar-subtitle">Panel de administración</span>
+            </div>
+            <div class="top-app-bar-trailing">
+                <div class="search-container">
+                    <span class="material-icons-outlined search-icon">search</span>
+                    <input type="search" id="search-input" class="search-input" placeholder="Buscar productos..." aria-label="Buscar">
+                </div>
+                <button class="icon-button" onclick="loadStats()" aria-label="Actualizar datos">
+                    <span class="material-icons-outlined">refresh</span>
+                </button>
+                <div class="avatar" aria-label="Administrador">
+                    <span class="material-icons-outlined">person</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <section id="section-dashboard" class="content-section active">
+                <div class="welcome-banner">
+                    <div class="welcome-text">
+                        <h2 class="headline-medium" id="greeting">Buenos días</h2>
+                        <p class="body-large">Aquí tienes el resumen de tu restaurante hoy</p>
+                    </div>
+                    <div class="welcome-time">
+                        <span class="material-icons-outlined">schedule</span>
+                        <span id="current-time" class="title-medium"></span>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="md3-card md3-card--filled stat-card">
+                        <div class="stat-card-icon" style="background-color: var(--md3-primary-container);">
+                            <span class="material-icons-outlined" style="color: var(--md3-on-primary-container);">timer</span>
+                        </div>
+                        <div class="stat-card-content">
+                            <span class="stat-value headline-large" id="avg-response-time">0.00s</span>
+                            <span class="stat-label body-small">Tiempo Promedio</span>
+                        </div>
+                    </div>
+                    <div class="md3-card md3-card--filled stat-card">
+                        <div class="stat-card-icon" style="background-color: var(--md3-secondary-container);">
+                            <span class="material-icons-outlined" style="color: var(--md3-on-secondary-container);">touch_app</span>
+                        </div>
+                        <div class="stat-card-content">
+                            <span class="stat-value headline-large" id="total-requests">0</span>
+                            <span class="stat-label body-small">Solicitudes</span>
+                        </div>
+                    </div>
+                    <div class="md3-card md3-card--filled stat-card">
+                        <div class="stat-card-icon" style="background-color: var(--md3-tertiary-container);">
+                            <span class="material-icons-outlined" style="color: var(--md3-on-tertiary-container);">shopping_cart</span>
+                        </div>
+                        <div class="stat-card-content">
+                            <span class="stat-value headline-large" id="total-orders">0</span>
+                            <span class="stat-label body-small">Pedidos</span>
+                        </div>
+                    </div>
+                    <div class="md3-card md3-card--filled stat-card">
+                        <div class="stat-card-icon" style="background-color: var(--md3-error-container);">
+                            <span class="material-icons-outlined" style="color: var(--md3-on-error-container);">restaurant_menu</span>
+                        </div>
+                        <div class="stat-card-content">
+                            <span class="stat-value headline-large" id="total-products">0</span>
+                            <span class="stat-label body-small">Productos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md3-card md3-card--elevated">
+                    <div class="card-header">
+                        <h3 class="title-large">Actividad Reciente</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="activity-list" id="activity-list">
+                            <div class="activity-item">
+                                <span class="material-icons-outlined activity-icon" style="color: var(--md3-primary);">info</span>
+                                <div class="activity-content">
+                                    <span class="body-medium">Sistema iniciado</span>
+                                    <span class="body-small" style="color: var(--md3-on-surface-variant);">Esperando solicitudes...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-products" class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h2 class="headline-small">Menú del Restaurante</h2>
+                        <p class="body-medium" style="color: var(--md3-on-surface-variant);">Gestiona los productos disponibles para tus clientes</p>
+                    </div>
+                    <button class="md3-fab md3-fab--primary" onclick="openAddDialog()" aria-label="Agregar producto">
+                        <span class="material-icons-outlined">add</span>
+                        <span class="fab-label">Producto</span>
+                    </button>
+                </div>
+
+                <div class="md3-card md3-card--elevated">
+                    <div class="table-container">
+                        <table class="md3-table" aria-label="Lista de productos">
+                            <thead>
+                                <tr>
+                                    <th class="body-small" scope="col">#</th>
+                                    <th class="body-small" scope="col">Producto</th>
+                                    <th class="body-small" scope="col">Precio</th>
+                                    <th class="body-small" scope="col" style="text-align: right;">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="products-tbody">
+                                <tr class="loading-row">
+                                    <td colspan="4">
+                                        <div class="md3-progress-indicator"></div>
+                                        <span class="body-medium">Cargando productos...</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-footer">
+                        <span class="body-small" id="products-count">0 productos</span>
+                    </div>
+                </div>
+
+                <div id="product-chips" class="chip-group"></div>
+            </section>
+        </div>
+    </main>
+
+    <button class="md3-fab md3-fab--extended md3-fab--primary mobile-fab" onclick="openAddDialog()" aria-label="Agregar producto">
+        <span class="material-icons-outlined">add</span>
+        <span class="fab-label">Nuevo</span>
+    </button>
+
+    <dialog id="product-dialog" class="md3-dialog" aria-labelledby="dialog-title">
+        <div class="md3-dialog-container">
+            <header class="md3-dialog-header">
+                <h2 id="dialog-title" class="headline-small">Agregar Producto</h2>
+            </header>
+            <form id="product-form" method="dialog">
+                <input type="hidden" id="product-index" value="-1">
+                <div class="md3-dialog-content">
+                    <div class="md3-text-field">
+                        <input type="text" id="product-name" required placeholder=" " autocomplete="off">
+                        <label for="product-name" class="md3-text-field-label">Nombre del Producto</label>
+                        <div class="md3-text-field-line"></div>
+                        <span class="md3-text-field-support">Nombre que verá el cliente</span>
+                    </div>
+                    <div class="md3-text-field">
+                        <input type="number" id="product-price" required placeholder=" " min="0" step="500">
+                        <label for="product-price" class="md3-text-field-label">Precio (COP)</label>
+                        <div class="md3-text-field-line"></div>
+                        <span class="md3-text-field-support">Precio en pesos colombianos</span>
+                    </div>
+                </div>
+                <footer class="md3-dialog-actions">
+                    <button type="button" class="md3-button md3-button--text" onclick="closeDialog()">Cancelar</button>
+                    <button type="submit" class="md3-button md3-button--filled">
+                        <span id="btn-save-text">Guardar</span>
+                    </button>
+                </footer>
+            </form>
+        </div>
+    </dialog>
+
+    <dialog id="confirm-dialog" class="md3-dialog md3-dialog--small" aria-labelledby="confirm-title">
+        <div class="md3-dialog-container">
+            <header class="md3-dialog-header">
+                <h2 id="confirm-title" class="headline-small">Eliminar Producto</h2>
+            </header>
+            <div class="md3-dialog-content">
+                <p class="body-large">¿Estás seguro de que deseas eliminar <strong id="confirm-product-name"></strong>?</p>
+                <p class="body-small" style="color: var(--md3-on-surface-variant); margin-top: 8px;">Esta acción no se puede deshacer.</p>
+            </div>
+            <footer class="md3-dialog-actions">
+                <button class="md3-button md3-button--text" onclick="closeConfirmDialog()">Cancelar</button>
+                <button class="md3-button md3-button--filled-error" id="btn-confirm-delete">Eliminar</button>
+            </footer>
+        </div>
+    </dialog>
+
+    <div id="snackbar-container" class="md3-snackbar-container" aria-live="polite"></div>
+
+    <div id="scrim" class="scrim hidden" onclick="closeAllDialogs()"></div>
+
+    <script src="Js/admin.js"></script>
+</body>
+</html>

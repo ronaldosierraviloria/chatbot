@@ -1,0 +1,29 @@
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: chatbot_backend
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+
+  frontend:
+    image: nginx:alpine
+    container_name: chatbot_frontend
+    ports:
+      - "8080:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+
+  admin:
+    image: nginx:alpine
+    container_name: chatbot_admin
+    ports:
+      - "8081:80"
+    volumes:
+      - ./Admin:/usr/share/nginx/html:ro

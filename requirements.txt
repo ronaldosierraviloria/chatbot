@@ -1,0 +1,7 @@
+dnspython
+requests
+Flask
+python-dotenv
+google-generativeai
+flask_cors
+flasgger

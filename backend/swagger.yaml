@@ -1,0 +1,60 @@
+swagger: "2.0"
+info:
+  title: API del Chatbot
+  description: Documentación de la API del chatbot para pedidos de comida.
+  version: "1.0"
+basePath: /
+schemes:
+  - http
+paths:
+  /chat:
+    post:
+      summary: Enviar mensaje al chatbot
+      consumes:
+        - application/json
+      parameters:
+        - in: body
+          name: mensaje
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+              user_id:
+                type: string
+      responses:
+        200:
+          description: Respuesta del chatbot
+
+  /menu:
+    get:
+      summary: Obtener menú
+      responses:
+        200:
+          description: Lista de productos
+
+  /orders:
+    get:
+      summary: Obtener todos los pedidos
+      responses:
+        200:
+          description: Lista de pedidos
+
+  /order:
+    post:
+      summary: Crear un nuevo pedido
+      consumes:
+        - application/json
+      parameters:
+        - in: body
+          name: pedido
+          schema:
+            type: object
+            example:
+              user_id: ejemplo
+              productos:
+                - nombre: Pizza Margarita
+                  cantidad: 1
+      responses:
+        201:
+          description: Pedido creado exitosamente

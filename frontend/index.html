@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Restaurante</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Styles/style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="chat-header">
+        <div class="logo">
+          <div class="logo-icon">🍕</div>
+          <h1>Gardel + Benedetto</h1>
+        </div>
+        <p class="tagline">Pizza Steve, Tu Asistente De Confianza.</p>
+    </header>
+
+    <div class="chat-container">
+        <div id="messages" class="chat-messages">
+            <div class="welcome-message">
+                <span class="emoji">🍕👋</span>
+                <h2>¡Bienvenido a Gardel + Benedetto!</h2>
+                <p>Soy tu asistente virtual. ¿En qué puedo ayudarte hoy? Puedes pedir nuestro menú, hacer un pedido o consultar precios.</p>
+            </div>
+        </div>
+
+        <div id="input-area" class="chat-input-form">
+            <input id="user-input" type="text" placeholder="Escribe tu mensaje..." autocomplete="off">
+            <button class="btn" onclick="sendMessage()">Enviar</button>
+        </div>
+    </div>
+  </div>
+
+  <script src="Js/script.js"></script>
+</body>
+</html>
